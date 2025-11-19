@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Balraj Deliver - Fast Online Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #ea6666 0%, #764ba2 50%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-green-200">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-indigo-600">🚚 Sai Balraj Deliver</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-indigo-600 font-medium">Services</a>
+                    <a href="#tracking" class="text-gray-700 hover:text-indigo-600 font-medium">Track Order</a>
+                    <a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition duration-300">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-5xl font-bold mb-6">Fast & Reliable Delivery</h1>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Get your packages delivered quickly and safely. Track in real-time and enjoy hassle-free delivery services.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showOrderForm()" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Order Now</button>
+                    <button onclick="showTrackingForm()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition duration-300">Track Package</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600">Choose the delivery option that works best for you</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-semibold mb-4">Express Delivery</h3>
+                    <p class="text-gray-600 mb-6">Same-day delivery within 2-4 hours</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">$15.99</div>
+                    <button onclick="selectService('express')" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-300">Select</button>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                    <div class="text-4xl mb-4">🚚</div>
+                    <h3 class="text-2xl font-semibold mb-4">Standard Delivery</h3>
+                    <p class="text-gray-600 mb-6">Next-day delivery by 6 PM</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">$8.99</div>
+                    <button onclick="selectService('standard')" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-300">Select</button>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                    <div class="text-4xl mb-4">📦</div>
+                    <h3 class="text-2xl font-semibold mb-4">Economy Delivery</h3>
+                    <p class="text-gray-600 mb-6">2-3 business days delivery</p>
+                    <div class="text-3xl font-bold text-indigo-600 mb-4">$4.99</div>
+                    <button onclick="selectService('economy')" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-300">Select</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Modal -->
+    <div id="orderModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Place Your Order</h3>
+                <button onclick="hideOrderForm()" class="text-gray-500 hover:text-gray-700">✕</button>
+            </div>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Pickup Address</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter pickup address">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Delivery Address</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter delivery address">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Package Description</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="What are you sending?">
+                    </div>
+                    <div>
+                        <label for="serviceSelect" class="block text-sm font-medium text-gray-700 mb-2">Service Type</label>
+                        <select id="serviceSelect" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="express">Express Delivery - $15.99</option>
+                            <option value="standard">Standard Delivery - $8.99</option>
+                            <option value="economy">Economy Delivery - $4.99</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                        <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter your phone">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-300 mt-6">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tracking Section -->
+    <section id="tracking" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Track Your Package</h2>
+                <p class="text-xl text-gray-600">Enter your tracking number to see real-time updates</p>
+            </div>
+            <div class="bg-white rounded-xl p-8 shadow-lg">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="trackingInput" placeholder="Enter tracking number (e.g., QD123456789)" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <button onclick="trackPackage()" class="bg-indigo-600 text-white px-8 py-3 rounded-lg hover:bg-indigo-700 transition duration-300">Track Package</button>
+                </div>
+                <div id="trackingResult" class="mt-8 hidden">
+                    <div class="border-l-4 border-indigo-600 pl-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-green-500 rounded-full mr-4"></div>
+                                <div>
+                                    <div class="font-semibold">Package Picked Up</div>
+                                    <div class="text-sm text-gray-600">Today, 10:30 AM</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-green-500 rounded-full mr-4"></div>
+                                <div>
+                                    <div class="font-semibold">In Transit</div>
+                                    <div class="text-sm text-gray-600">Today, 11:45 AM</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-indigo-600 rounded-full mr-4"></div>
+                                <div>
+                                    <div class="font-semibold">Out for Delivery</div>
+                                    <div class="text-sm text-gray-600">Expected: Today, 3:00 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-600">Need help? We're here 24/7</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="flex items-center">
+                        <div class="text-2xl mr-4">📞</div>
+                        <div>
+                            <div class="font-semibold">Phone</div>
+                            <div class="text-gray-600">1-800-DELIVER</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-2xl mr-4">✉️</div>
+                        <div>
+                            <div class="font-semibold">Email</div>
+                            <div class="text-gray-600">support@bananideliver.com</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="text-2xl mr-4">🕒</div>
+                        <div>
+                            <div class="font-semibold">Hours</div>
+                            <div class="text-gray-600">24/7 Customer Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-4">Send us a message</h3>
+                    <form onsubmit="submitContact(event)">
+                        <div class="space-y-4">
+                            <input type="text" required placeholder="Your Name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <input type="email" required placeholder="Your Email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <textarea required placeholder="Your Message" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition duration-300">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">🚚 BananiDeliver</div>
+                    <p class="text-gray-400">Fast, reliable delivery services you can trust.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Express Delivery</li>
+                        <li>Standard Delivery</li>
+                        <li>Economy Delivery</li>
+                        <li>Package Tracking</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>About Us</li>
+                        <li>Careers</li>
+                        <li>Press</li>
+                        <li>Blog</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Help Center</li>
+                        <li>Contact Us</li>
+                        <li>Terms of Service</li>
+                        <li>Privacy Policy</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 BananiDeliver. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showOrderForm() {
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function hideOrderForm() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        function showTrackingForm() {
+            document.getElementById('tracking').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('trackingInput').focus();
+        }
+
+        function selectService(service) {
+            document.getElementById('serviceSelect').value = service;
+            showOrderForm();
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const trackingNumber = 'QD' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            alert(`Order placed successfully! Your tracking number is: ${trackingNumber}\n\nYou can use this number to track your package.`);
+            hideOrderForm();
+            document.getElementById('orderForm').reset();
+        }
+
+        function trackPackage() {
+            const trackingNumber = document.getElementById('trackingInput').value.trim();
+            if (trackingNumber) {
+                document.getElementById('trackingResult').classList.remove('hidden');
+                document.getElementById('trackingResult').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Please enter a tracking number');
+            }
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+            event.target.reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9684181d667e47c0',t:'MTc1NDAzODI5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
